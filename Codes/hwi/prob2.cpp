@@ -4,41 +4,58 @@
 using namespace std;
 
 int solve(int N, int C, vector<int> A) {
-    int minnum = INT_MAX;
-    int maxnum = INT_MIN;
-    int cursum = 0;
-    int tank;
+
+    int curSum = 0;
+    int maxSum = INT_MIN;
+    int minSum = INT_MAX;
+
+    // Find minimum cumulative sum
     for(int i : A){
-        cursum = i + cursum;
-        maxnum = max(cursum, maxnum);
-        minnum = min(cursum, minnum);
+        curSum = curSum + i;
+        maxSum = max(maxSum, curSum);
+        minSum = min(minSum, curSum);
     }
-    if(minnum < 0){
-        minnum = minnum * (-1);
+
+    // Minimum starting amount required
+    if(minSum < 0){
+        minSum *= -1;
     }
-    int x = minnum;
-    
-    while(x < 0 || x > C){
-        tank = x;
-        for(i : A){
+
+    int X = minSum;
+
+    // Try different starting values
+    while(X <= C){
+
+        int tank = X;
+        bool valid = true;
+
+        // Simulate the entire array
+        for(int i : A){
             tank = tank + i;
             if(tank < 0 || tank > C){
-                cout << "failed";
-            }
-            else{
-                return x;
+                valid = false;
+                break;
             }
         }
-        x++;
+        if(valid){
+            return X;
+        }
+        X++;
     }
-    
+
+    return -1;
 }
 
 int main() {
+
     int N = 4;
     int C = 5;
+
     vector<int> A = {-1, 1, 1, -1};
+
     int answer = solve(N, C, A);
+
     cout << answer << endl;
+
     return 0;
 }

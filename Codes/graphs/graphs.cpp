@@ -3,39 +3,32 @@ using namespace std;
 #include <list>
 
 class Graph{
-    int v;
+    int V;
     list <int> *l;
 
-    public:
-    Graph(int v){
-        this->v = v;
-        l = new list <int> [v];
+    Graph(int V){
+        this -> V = V;
+        l = new list <int> [V];
     }
 
-    void add(int src, int dest){
-        l[src].push_back(dest);
-        l[dest].push_back(src); 
+    void addEdge(int u, int v){
+        l[u].push_back(v);
+        l[v].push_back(u);
     }
 
     void print(){
-        for(int i = 0; i < v; i++){
-            cout << i << ":";
-            
-            for(int neigh : l[i]){
-                cout << neigh <<" ";
-            }
-            cout << endl;
+        for(int i = 0; i < V; i++){
+            cout << i << ": ";
+            for
         }
     }
-};
+}
 
-int main(){
+int main{
     Graph g(5);
-    g.add(0,1);
-    g.add(1,2);
-    g.add(1,3);
-    g.add(2,3);
-    g.add(2,4);
-    g.print();
-    return 0;
+    g.addEdge(0,1);
+    g.addEdge(0,1);
+     g.addEdge(0,1);
+      g.addEdge(0,1);
+       g.addEdge(0,1); 
 }
